@@ -1,0 +1,2591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SANKALP 365 — Reclaim Your Power</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-pure: #000000;
+      --bg-main: #060609;
+      --bg-card: rgba(16, 17, 23, 0.85);
+      --bg-card-hover: rgba(24, 26, 35, 0.95);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(245, 158, 11, 0.35);
+      --gold: #f59e0b;
+      --gold-bright: #fbbf24;
+      --emerald: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.35);
+      --crimson: #ef4444;
+      --crimson-glow: rgba(239, 68, 68, 0.35);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-pure);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      scroll-behavior: smooth;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #050507; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+    /* ========================
+       1. PURE BLACK GATE & INTRO
+       ======================== */
+    #entry-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #entry-gate.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-content {
+      max-width: 460px;
+      width: 100%;
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    .gate-emblem {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(245,158,11,0.16) 0%, rgba(0,0,0,0) 70%);
+      box-shadow: 0 0 40px rgba(245, 158, 11, 0.15);
+      font-family: 'Cinzel', serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .gate-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(26px, 5vw, 38px);
+      letter-spacing: 3px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff 0%, #fbbf24 55%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .gate-subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    .btn-allow-audio {
+      width: 100%;
+      padding: 18px 28px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #000000;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 35px rgba(245, 158, 11, 0.4);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-allow-audio:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 50px rgba(245, 158, 11, 0.65);
+    }
+
+    .btn-allow-audio::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: rgba(255,255,255,0.4);
+      transform: rotate(25deg);
+      animation: sheen 3s infinite;
+    }
+
+    .gate-secondary-actions {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost-sm {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-ghost-sm:hover {
+      color: #fff;
+      border-color: rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.08);
+    }
+
+    /* Cinematic Intro Stage (Black BG + 1 Animated Photo + Song) */
+    #cinematic-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: #000000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    #cinematic-intro.active {
+      display: flex;
+    }
+
+    /* Top-Right Cut (X) Button */
+    .btn-cut-top {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 10;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.25);
+      transition: all 0.2s ease;
+    }
+    .btn-cut-top:hover {
+      background: var(--gold);
+      color: #000000;
+      transform: scale(1.1) rotate(90deg);
+    }
+
+    .intro-ambient-glow {
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.25) 0%, rgba(239, 68, 68, 0.08) 45%, rgba(0,0,0,0) 72%);
+      filter: blur(40px);
+      animation: pulseGlow 3.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .intro-photo-frame {
+      position: relative;
+      width: min(88vw, 390px);
+      height: min(64vh, 490px);
+      min-height: 300px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #0a0a0e;
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.95), 0 0 60px rgba(245, 158, 11, 0.28);
+      animation: photoReveal 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .intro-photo-frame img {
+      display: block;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: kenBurns 7s ease-out forwards;
+    }
+
+    .intro-photo-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.1) 45%, rgba(0,0,0,0.2) 100%);
+    }
+
+    .intro-overlay-text {
+      position: absolute;
+      bottom: 22px;
+      left: 20px;
+      right: 20px;
+      z-index: 3;
+      text-align: center;
+      animation: fadeUp 0.9s ease 0.35s both;
+    }
+
+    .intro-day-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 99px;
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: var(--gold-bright);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .intro-quote {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.95);
+      line-height: 1.35;
+    }
+
+    .intro-visualizer {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 24px;
+      margin-top: 20px;
+      z-index: 2;
+    }
+
+    .vis-bar {
+      width: 4px;
+      background: linear-gradient(to top, var(--gold), var(--gold-bright));
+      border-radius: 99px;
+      animation: equalize 0.9s ease-in-out infinite;
+    }
+
+    .vis-bar:nth-child(2) { animation-delay: 0.15s; }
+    .vis-bar:nth-child(3) { animation-delay: 0.3s; }
+    .vis-bar:nth-child(4) { animation-delay: 0.1s; }
+    .vis-bar:nth-child(5) { animation-delay: 0.45s; }
+    .vis-bar:nth-child(6) { animation-delay: 0.2s; }
+    .vis-bar:nth-child(7) { animation-delay: 0.35s; }
+
+    .btn-skip-intro {
+      margin-top: 16px;
+      z-index: 2;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #f8fafc;
+      padding: 10px 22px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s;
+    }
+    .btn-skip-intro:hover {
+      background: rgba(245, 158, 11, 0.28);
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    /* ========================
+       2. MAIN DASHBOARD LAYOUT
+       ======================== */
+    #app-container {
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      background: radial-gradient(circle at 15% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 40%),
+                  radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.06) 0%, transparent 35%),
+                  var(--bg-main);
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+
+    #app-container.visible {
+      opacity: 1;
+    }
+
+    /* Scrolling Ticker */
+    .ticker-wrap {
+      width: 100%;
+      overflow: hidden;
+      background: linear-gradient(90deg, #0b0c10, #12141c, #0b0c10);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 0;
+      position: relative;
+      z-index: 50;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 42s linear infinite;
+    }
+
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 28px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .ticker-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(6, 6, 9, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(245,158,11,0.05));
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .brand-text h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 17px;
+      letter-spacing: 1.5px;
+      color: #fff;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Mini Audio Player */
+    .audio-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+    }
+
+    .audio-btn {
+      background: none;
+      border: none;
+      color: var(--gold-bright);
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 4px;
+      transition: transform 0.15s;
+    }
+    .audio-btn:hover { transform: scale(1.15); }
+
+    .track-name {
+      max-width: 130px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .btn-sos {
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      border: 1px solid rgba(252, 165, 165, 0.35);
+      color: #fff;
+      padding: 8px 15px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(220, 38, 38, 0.35);
+      animation: pulseSOS 2.4s infinite;
+      transition: transform 0.2s;
+    }
+    .btn-sos:hover { transform: scale(1.04); }
+
+    .btn-vault {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      padding: 8px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-vault:hover { background: rgba(245, 158, 11, 0.24); }
+
+    /* Container & Grid */
+    .main-wrap {
+      max-width: 1240px;
+      margin: 24px auto 0;
+      padding: 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.25s ease;
+    }
+    .card:hover {
+      border-color: rgba(255,255,255,0.14);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+    .badge-gold { background: rgba(245,158,11,0.15); color: var(--gold-bright); border: 1px solid rgba(245,158,11,0.3); }
+    .badge-emerald { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+    .badge-crimson { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+
+    /* Hero Grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 22px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    .streak-hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(145deg, rgba(20, 21, 29, 0.95), rgba(10, 10, 14, 0.98));
+      border: 1px solid var(--border-gold);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .streak-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .streak-number-box {
+      margin: 14px 0;
+    }
+
+    .streak-big {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(46px, 7vw, 68px);
+      font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(135deg, #ffffff 10%, #fbbf24 65%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .streak-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Progress Bar 365 */
+    .year-progress-wrap {
+      margin: 18px 0;
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #10b981);
+      border-radius: 99px;
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.45);
+    }
+
+    /* Daily Check-in Button */
+    .checkin-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .btn-checkin {
+      flex: 1;
+      min-width: 210px;
+      padding: 16px 22px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #03150e;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.25);
+      transition: all 0.25s ease;
+    }
+
+    .btn-checkin:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-checkin.checked {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #34d399;
+      box-shadow: none;
+      cursor: default;
+    }
+
+    .btn-relapse {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      color: #fca5a5;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-relapse:hover {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fff;
+    }
+
+    .mini-stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 550px) {
+      .mini-stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .mini-stat {
+      background: rgba(255,255,255,0.03);
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+    .mini-stat label {
+      display: block;
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+    .mini-stat strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      color: #fff;
+    }
+
+    /* Right Hero Card: Featured Photo + Sankalp */
+    .photo-oath-card {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .featured-img-box {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+
+    .featured-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .featured-img-box:hover img {
+      transform: scale(1.04);
+    }
+
+    .img-switch-btn {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(0,0,0,0.72);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+    .img-switch-btn:hover { border-color: var(--gold); color: var(--gold-bright); }
+
+    .oath-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .oath-box textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.5;
+      resize: none;
+      outline: none;
+      min-height: 62px;
+    }
+
+    /* ========================
+       3. DAY-BY-DAY BODY CHANGES
+       ======================== */
+    .body-explorer-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255,255,255,0.03);
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .day-slider {
+      flex: 1;
+      min-width: 180px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .quick-day-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .day-pill-btn {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .day-pill-btn.active, .day-pill-btn:hover {
+      background: rgba(245,158,11,0.2);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 850px) {
+      .bio-grid { grid-template-columns: 1fr; }
+    }
+
+    .bio-detail-box {
+      background: linear-gradient(145deg, rgba(245,158,11,0.06), rgba(16,185,129,0.03));
+      border: 1px solid rgba(245,158,11,0.22);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .bio-phase-title {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+    }
+
+    .bio-summary {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #e2e8f0;
+      margin-bottom: 14px;
+    }
+
+    .bio-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bio-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.5;
+      background: rgba(0,0,0,0.35);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .bio-meters {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    .meter-item {
+      background: rgba(255,255,255,0.03);
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .meter-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .meter-bar {
+      height: 8px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.5s ease;
+    }
+
+    /* ========================
+       4. 365-DAY TRACKER GRID
+       ======================== */
+    .tracker-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .year-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(26px, 1fr));
+      gap: 5px;
+      margin-top: 14px;
+    }
+
+    .day-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 5px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .day-cell:hover {
+      transform: scale(1.18);
+      border-color: var(--gold);
+      color: #fff;
+      z-index: 2;
+    }
+
+    .day-cell.completed {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #34d399;
+      color: #022c22;
+      font-weight: 800;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.25);
+    }
+
+    .day-cell.milestone-day {
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .day-cell.completed.milestone-day {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      border-color: #fde68a;
+      color: #000;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.5);
+    }
+
+    .day-cell.today-target {
+      border: 2px solid #ffffff;
+      color: #ffffff;
+      animation: pulseBorder 1.8s infinite;
+    }
+
+    /* ========================
+       5. TIPS, RANKS & JOURNAL
+       ======================== */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    @media (max-width: 850px) {
+      .two-col-grid { grid-template-columns: 1fr; }
+    }
+
+    .tips-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tip-tab {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tip-tab.active {
+      background: var(--gold);
+      color: #000;
+      border-color: var(--gold);
+      font-weight: 800;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .tip-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .tip-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245,158,11,0.35);
+    }
+    .tip-card h4 {
+      font-size: 14px;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+    .tip-card p {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+
+    /* Ranks Roadmap */
+    .ranks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .rank-row.unlocked {
+      background: rgba(16, 185, 129, 0.08);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .rank-row.current {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+
+    /* Journal */
+    .journal-input-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .journal-input {
+      flex: 1;
+      min-width: 200px;
+      background: rgba(0,0,0,0.45);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+    }
+    .journal-input:focus { border-color: var(--gold); }
+
+    .journal-list {
+      max-height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .journal-entry {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* ========================
+       6. MODALS (SOS & MUSIC VAULT)
+       ======================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(0,0,0,0.88);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      background: #0e1017;
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 24px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 70px rgba(0,0,0,0.9);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(255,255,255,0.08);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    /* Breathing Circle */
+    .breath-circle {
+      width: 150px;
+      height: 150px;
+      margin: 24px auto;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16,185,129,0.35), rgba(16,185,129,0.05));
+      border: 2px solid var(--emerald);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff;
+      box-shadow: 0 0 40px rgba(16,185,129,0.25);
+      transition: transform 4s ease-in-out;
+    }
+
+    .song-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #111827;
+      border: 1px solid var(--gold);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 11000;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* Animations */
+    @keyframes sheen {
+      0% { left: -60%; }
+      40%, 100% { left: 130%; }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes photoReveal {
+      0% { opacity: 0; transform: scale(0.78) translateY(28px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes kenBurns {
+      0% { transform: scale(1.0); }
+      100% { transform: scale(1.1); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+    @keyframes equalize {
+      0%, 100% { height: 6px; }
+      50% { height: 22px; }
+    }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes pulseSOS {
+      0%, 100% { box-shadow: 0 0 15px rgba(220, 38, 38, 0.35); }
+      50% { box-shadow: 0 0 28px rgba(220, 38, 38, 0.75); }
+    }
+    @keyframes pulseBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.4); }
+      50% { box-shadow: 0 0 0 4px rgba(255,255,255,0.1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. PURE BLACK AUDIO PERMISSION GATE -->
+  <div id="entry-gate">
+    <div class="gate-content">
+      <div class="gate-emblem">365</div>
+      <h1 class="gate-title">SANKALP 365</h1>
+      <p class="gate-subtitle">
+        Ek saal ka anushasan. Apni energy, focus aur confidence wapas paane ka waqt.<br>
+        Browser audio autoplay block karta hai — niche click karke sound allow karein.
+      </p>
+      <button class="btn-allow-audio" id="btn-allow-enter">
+        🔊 ALLOW AUDIO &amp; IGNITE
+      </button>
+      <div class="gate-secondary-actions">
+        <button class="btn-ghost-sm" onclick="openMusicModal()">🎵 Add My 9 Songs (<span id="gate-song-count">0</span> Saved)</button>
+        <button class="btn-ghost-sm" id="btn-enter-muted">Enter Without Sound</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. CINEMATIC BLACK INTRO ANIMATION (STAYS UNTIL YOU CLICK CUT BUTTON) -->
+  <div id="cinematic-intro">
+    <button class="btn-cut-top" id="btn-cut-top" title="Cut & Open Dashboard">✕</button>
+    <div class="intro-ambient-glow"></div>
+    <div class="intro-photo-frame">
+      <img id="intro-photo" src="" alt="Discipline Motivation" referrerpolicy="no-referrer" />
+      <div class="intro-overlay-text">
+        <div class="intro-day-pill" id="intro-day-pill">DAY 0 OF 365</div>
+        <div class="intro-quote" id="intro-quote">"Control your urges, or they will control your destiny."</div>
+      </div>
+    </div>
+    <div class="intro-visualizer" id="intro-visualizer">
+      <div class="vis-bar"></div><div class="vis-bar"></div><div class="vis-bar"></div>
+      <div class="vis-bar"></div><div class="vis-bar"></div><div class="vis-bar"></div>
+      <div class="vis-bar"></div>
+    </div>
+    <button class="btn-skip-intro" id="btn-skip-intro">✕ Cut &amp; Enter Dashboard →</button>
+  </div>
+
+  <!-- 3. MAIN PREMIUM DASHBOARD -->
+  <div id="app-container">
+    <!-- Top Live Ticker -->
+    <div class="ticker-wrap">
+      <div class="ticker-track" id="ticker-track"></div>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar">
+      <div class="nav-inner">
+        <div class="brand">
+          <div class="brand-logo">S</div>
+          <div class="brand-text">
+            <h1>SANKALP 365</h1>
+            <span id="nav-rank-label">RANK: INITIATE</span>
+          </div>
+        </div>
+
+        <div class="nav-controls">
+          <div class="audio-pill">
+            <button class="audio-btn" id="btn-play-pause" title="Play / Pause">▶</button>
+            <span class="track-name" id="current-track-name">Built-in Phonk Pulse</span>
+            <button class="audio-btn" id="btn-next-song" title="Next Random Song">⏭</button>
+          </div>
+          <button class="btn-vault" onclick="openMusicModal()">🎵 My 9 Songs</button>
+          <button class="btn-sos" onclick="openSOSModal()">🚨 URGE SOS</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="main-wrap">
+      <!-- HERO SECTION -->
+      <div class="hero-grid">
+        <!-- Streak & Check-in Card -->
+        <div class="card streak-hero">
+          <div>
+            <div class="streak-top">
+              <div>
+                <span class="badge badge-gold" id="rank-badge-pill">🔥 LEVEL 1: INITIATE</span>
+              </div>
+              <span class="badge badge-emerald" id="today-status-badge">⏳ TODAY PENDING</span>
+            </div>
+
+            <div class="streak-number-box">
+              <div class="streak-big"><span id="streak-days-num">0</span> DAYS</div>
+              <div class="streak-sub" id="live-clock-sub">00h : 00m : 00s Clean Streak</div>
+            </div>
+
+            <div class="year-progress-wrap">
+              <div class="progress-labels">
+                <span>1-Year Mission Progress</span>
+                <span id="year-percent-label">0 / 365 Days (0.0%)</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="year-progress-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="checkin-actions">
+              <button class="btn-checkin" id="btn-daily-tick" onclick="markTodayClean()">
+                ✓ AAJ KA DIN SAFE (TICK DAY <span id="btn-next-day-num">1</span>)
+              </button>
+              <button class="btn-relapse" onclick="handleRelapse()">Relapse Reset</button>
+            </div>
+
+            <div class="mini-stats-row">
+              <div class="mini-stat">
+                <label>Current Streak</label>
+                <strong id="stat-current">0d</strong>
+              </div>
+              <div class="mini-stat">
+                <label>Best Streak</label>
+                <strong id="stat-best">0d</strong>
+              </div>
+              <div class="mini-stat">
+                <label>Total Clean Days</label>
+                <strong id="stat-total">0d</strong>
+              </div>
+              <div class="mini-stat">
+                <label>Days Remaining</label>
+                <strong id="stat-left">365d</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Photo + Personal Oath -->
+        <div class="card photo-oath-card">
+          <div class="featured-img-box">
+            <img id="dashboard-photo" src="" alt="Mindset Image" referrerpolicy="no-referrer" />
+            <button class="img-switch-btn" onclick="cycleDashboardPhoto()">🔀 Change Photo</button>
+          </div>
+          <div class="oath-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span style="font-size:12px; font-weight:800; color:var(--gold-bright);">✍️ MERA SANKALP (WHY I STARTED)</span>
+              <span id="oath-saved-msg" style="font-size:11px; color:var(--emerald);">Auto-saved</span>
+            </div>
+            <textarea id="personal-oath" placeholder="Yahan likhein aap ye 1 saal ka challenge kyun le rahe hain... (e.g., Mujhe apni aankhon ka noor, body ki strength, aur focus wapas chahiye!)"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- BODY & MIND TRANSFORMATION ENGINE (DAY BY DAY) -->
+      <div class="card">
+        <div class="section-header">
+          <div class="section-title">
+            ⚡ Body &amp; Mind Transformation (Day-by-Day Changes)
+          </div>
+          <span class="badge badge-gold" id="explorer-day-badge">VIEWING: DAY 1</span>
+        </div>
+
+        <div class="body-explorer-controls">
+          <span style="font-size:12px; font-weight:700; color:#cbd5e1;">Explore Day:</span>
+          <input type="range" min="1" max="365" value="1" class="day-slider" id="day-slider" />
+          <div class="quick-day-pills">
+            <button class="day-pill-btn" onclick="inspectDay(Math.max(1, state.currentStreak || 1))">Aaj (Day <span id="pill-today-num">1</span>)</button>
+            <button class="day-pill-btn" onclick="inspectDay(1)">Day 1</button>
+            <button class="day-pill-btn" onclick="inspectDay(7)">Day 7 🔥</button>
+            <button class="day-pill-btn" onclick="inspectDay(14)">Day 14</button>
+            <button class="day-pill-btn" onclick="inspectDay(30)">Day 30</button>
+            <button class="day-pill-btn" onclick="inspectDay(90)">Day 90</button>
+            <button class="day-pill-btn" onclick="inspectDay(180)">Day 180</button>
+            <button class="day-pill-btn" onclick="inspectDay(365)">Day 365 👑</button>
+          </div>
+        </div>
+
+        <div class="bio-grid">
+          <div class="bio-detail-box">
+            <div class="bio-phase-title" id="bio-title">Day 1: The Decision &amp; Reset Begins</div>
+            <p class="bio-summary" id="bio-summary"></p>
+            <ul class="bio-bullets" id="bio-bullets"></ul>
+          </div>
+
+          <div class="bio-meters">
+            <div class="meter-item">
+              <div class="meter-top">
+                <span>🧠 Dopamine Receptor Healing</span>
+                <span id="m-dopamine-val" style="color:#fbbf24;">5%</span>
+              </div>
+              <div class="meter-bar"><div class="meter-fill" id="m-dopamine-bar" style="width:5%; background:linear-gradient(90deg,#f59e0b,#fbbf24);"></div></div>
+            </div>
+            <div class="meter-item">
+              <div class="meter-top">
+                <span>⚡ Physical Energy &amp; Stamina</span>
+                <span id="m-energy-val" style="color:#34d399;">8%</span>
+              </div>
+              <div class="meter-bar"><div class="meter-fill" id="m-energy-bar" style="width:8%; background:linear-gradient(90deg,#10b981,#34d399);"></div></div>
+            </div>
+            <div class="meter-item">
+              <div class="meter-top">
+                <span>🎯 Mental Clarity &amp; Focus</span>
+                <span id="m-focus-val" style="color:#38bdf8;">6%</span>
+              </div>
+              <div class="meter-bar"><div class="meter-fill" id="m-focus-bar" style="width:6%; background:linear-gradient(90deg,#0284c7,#38bdf8);"></div></div>
+            </div>
+            <div class="meter-item">
+              <div class="meter-top">
+                <span>🦁 Confidence &amp; Self-Control</span>
+                <span id="m-confidence-val" style="color:#c084fc;">10%</span>
+              </div>
+              <div class="meter-bar"><div class="meter-fill" id="m-confidence-bar" style="width:10%; background:linear-gradient(90deg,#9333ea,#c084fc);"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 365-DAY VISUAL TRACKER -->
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <div class="section-title">📅 365-Day Mission Grid (Pure 1 Saal Ka Tracker)</div>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">Har roz aake apna din tick karein. Kisi bhi box par click karke us din ki body transformation bhi dekh sakte hain.</p>
+          </div>
+          <div class="tracker-legend">
+            <span><i class="legend-dot" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.2);"></i>Pending</span>
+            <span><i class="legend-dot" style="background:#10b981;"></i>Clean Day</span>
+            <span><i class="legend-dot" style="background:#fbbf24;"></i>Milestone (7/30/90/180/365)</span>
+          </div>
+        </div>
+        <div class="year-grid" id="year-grid"></div>
+      </div>
+
+      <!-- TIPS & PROGRESSION RANKS -->
+      <div class="two-col-grid">
+        <!-- Actionable Tips -->
+        <div class="card">
+          <div class="section-header">
+            <div class="section-title">🛡️ Urge Control &amp; Pro Tips</div>
+          </div>
+          <div class="tips-tabs">
+            <button class="tip-tab active" onclick="renderTips('urge', this)">Urge Attack</button>
+            <button class="tip-tab" onclick="renderTips('night', this)">Night Rules</button>
+            <button class="tip-tab" onclick="renderTips('lifestyle', this)">Power Habits</button>
+          </div>
+          <div class="tips-grid" id="tips-container"></div>
+        </div>
+
+        <!-- Ranks + Quick Journal + Backup -->
+        <div style="display:flex; flex-direction:column; gap:22px;">
+          <div class="card">
+            <div class="section-header">
+              <div class="section-title">🏆 1-Year Warrior Ranks</div>
+            </div>
+            <div class="ranks-list" id="ranks-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-header">
+              <div class="section-title">📓 Daily Check-in Journal</div>
+              <div style="display:flex; gap:6px;">
+                <button class="btn-ghost-sm" onclick="exportBackup()">⬇ Backup</button>
+                <button class="btn-ghost-sm" onclick="document.getElementById('import-file').click()">⬆ Restore</button>
+                <input type="file" id="import-file" accept=".json" style="display:none" onchange="importBackup(event)" />
+              </div>
+            </div>
+            <div class="journal-input-row">
+              <input type="text" class="journal-input" id="journal-input" placeholder="Aaj kaisa feel ho raha hai? Koi urge aayi?" />
+              <button class="btn-vault" onclick="addJournalEntry()">Save Note</button>
+            </div>
+            <div class="journal-list" id="journal-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOS URGE MODAL -->
+  <div class="modal-backdrop" id="sos-modal">
+    <div class="modal-box" style="border-color: rgba(239, 68, 68, 0.5);">
+      <button class="modal-close" onclick="closeModal('sos-modal')">✕</button>
+      <span class="badge badge-crimson">🚨 EMERGENCY URGE SHIELD</span>
+      <h2 style="font-family:'Cinzel',serif; margin:12px 0 6px; font-size:22px;">RUK JAO BHAI. SAANS LO.</h2>
+      <p style="font-size:13px; color:var(--text-muted); line-height:1.5;">
+        Urge sirf ek temporary wave hai jo 10–15 minute mein shant ho jaati hai. 10 second ki cheap dopamine ke liye apni mehnat mat todna!
+      </p>
+
+      <div class="breath-circle" id="breath-circle">INHALE</div>
+      <p style="text-align:center; font-size:12px; color:#34d399; font-weight:700;" id="breath-instruction">
+        4 second naak se saans andar lo...
+      </p>
+
+      <div style="background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:14px; padding:14px; margin-top:18px;">
+        <div style="font-size:12px; font-weight:800; color:var(--gold-bright); margin-bottom:6px;">⚡ INSTANT ACTION CHALLENGE:</div>
+        <div id="sos-challenge-text" style="font-size:14px; font-weight:700; color:#fff;">
+          Abhi ke abhi 20 Pushups maaro aur phone kamre se bahar rakh ke thande paani se muh dho kar aao!
+        </div>
+        <button class="btn-ghost-sm" style="margin-top:10px;" onclick="nextSOSChallenge()">🔄 Another Instant Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MUSIC VAULT MODAL -->
+  <div class="modal-backdrop" id="music-modal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('music-modal')">✕</button>
+      <span class="badge badge-gold">🎵 MY 9 SONGS VAULT</span>
+      <h2 style="font-family:'Cinzel',serif; margin:12px 0 6px; font-size:20px;">Add Your 9 Motivation Songs</h2>
+      <p style="font-size:12.5px; color:var(--text-muted); line-height:1.5; margin-bottom:16px;">
+        Apne phone/PC se wo 9 audio files (MP3/M4A/WAV) ek saath select karein. Ye aapke browser mein permanently save ho jayengi, aur har baar website kholne par inmein se 1 alag gaana bajega!
+      </p>
+
+      <input type="file" id="song-file-input" accept="audio/*" multiple style="display:none" onchange="handleSongUpload(event)" />
+      <div style="display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap;">
+        <button class="btn-allow-audio" style="padding:12px 18px; font-size:13px;" onclick="document.getElementById('song-file-input').click()">
+          + Select My Audio Files
+        </button>
+        <button class="btn-ghost-sm" onclick="clearSavedSongs()">🗑 Clear Saved Songs</button>
+      </div>
+
+      <div id="saved-songs-list" style="max-height:220px; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- AUDIO ELEMENT -->
+  <audio id="bg-audio" preload="auto"></audio>
+
+  <script>
+    /* =====================================================================
+       1. YOUR 11 IMAGES & OPTIONAL SONG URLS
+       ===================================================================== */
+    const IMAGES = [
+      "https://i.ibb.co/XxDBwh70/2dc1e364a064741e1b663a1d995560df.jpg",
+      "https://i.ibb.co/PZ8y1jb5/535ce678315133a262d4e8da2f1fad34-1.jpg",
+      "https://i.ibb.co/8gv6pxDS/6f905ade5ec0d454478800415fc2a11c.jpg",
+      "https://i.ibb.co/XfsxdV2j/df0729433fdd179f141744fdbeb38f05.jpg",
+      "https://i.ibb.co/6JT1J2df/b68b70f8b69f2e39212a2a4fe45c9f50.jpg",
+      "https://i.ibb.co/60vZkZCJ/f437cd1852caff9d0eea02efbfc77a27.jpg",
+      "https://i.ibb.co/svmg31LF/31a556c6ed274b8075ea2d40806eb02d.jpg",
+      "https://i.ibb.co/0NDKxdL/2b0eb879a2e78849c841dce7e536ea5c.jpg",
+      "https://i.ibb.co/hxcCmGzX/8020888064ef09831f481f94a0bec481.jpg",
+      "https://i.ibb.co/cXJwf0bG/bbb4498c5b0026952ddf029323fbed4c.jpg",
+      "https://i.ibb.co/C5TYCK93/f729524f0395bbe0d3dfbd699bcf66a2.jpg"
+    ];
+
+    // Optional: If you upload your 9 MP3 files to a host (like GitHub/Cloudinary),
+    // paste their direct .mp3 URLs here:
+    const DEFAULT_SONG_URLS = [
+      // { name: "Track 1", url: "https://example.com/song1.mp3" },
+    ];
+
+    const QUOTES = [
+      "Apne mann par kaabu paana duniya ki sabse badi jeet hai.",
+      "10 second ki khushi ke liye 365 din ki shakti mat becho.",
+      "Discipline hurts for a moment. Regret hurts for years.",
+      "Jab baki log apni energy waste kar rahe hain, tab tum apna empire banao.",
+      "Asli mardangi urges ke aage jhukne mein nahi, unhe harane mein hai.",
+      "Aaj ka dard kal ki taqat banega. Keep pushing, warrior.",
+      "Your future self is watching you right now. Make him proud."
+    ];
+
+    const TICKER_MESSAGES = [
+      "🔥 MISSION 365: Har din ek nayi jeet hai — kabhi haar mat maano!",
+      "🧠 SCIENCE FACT: 14–30 din ke andar brain ke dopamine receptors heal hona shuru ho jaate hain.",
+      "⚡ DAY 7 MILESTONE: Studies show testosterone & energy levels peak around Day 7!",
+      "🛡️ GOLDEN RULE: Phone raat ko sone se 1 ghanta pehle bed se door rakhein.",
+      "💪 ENERGY REDIRECTION: Jab bhi urge aaye, turant 20 pushups maaro ya thande paani se nahao.",
+      "👑 365 DAYS = COMPLETE REBIRTH: Aankhon mein chamak, awaaz mein bharosa, dimaag mein shanti."
+    ];
+
+    /* =====================================================================
+       2. STATE MANAGEMENT (LOCAL STORAGE)
+       ===================================================================== */
+    const STORAGE_KEY = "sankalp365_state_v1";
+    let state = {
+      currentStreak: 0,
+      bestStreak: 0,
+      totalCleanDays: 0,
+      relapseCount: 0,
+      lastTickDate: null,      // YYYY-MM-DD
+      streakStartTime: null,   // Timestamp for live clock
+      completedDays: [],       // Array of day numbers [1, 2, 3...]
+      oath: "",
+      journal: [],             // [{ date, text }]
+      lastImageIdx: -1,
+      lastSongIdx: -1
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          state = { ...state, ...JSON.parse(raw) };
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getTodayStr() {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    /* =====================================================================
+       3. INDEXED-DB AUDIO VAULT (STORES USER'S 9 SONGS PERMANENTLY)
+       ===================================================================== */
+    const DB_NAME = "Sankalp365AudioDB";
+    const STORE_NAME = "songs";
+    let db = null;
+    let savedSongs = []; // [{ id, name, blob }]
+    let activeAudioMode = "synth"; // 'mp3' or 'synth'
+    let isPlaying = false;
+    let currentTrackIdx = -1;
+
+    function initAudioDB() {
+      return new Promise((resolve) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains(STORE_NAME)) {
+            database.createObjectStore(STORE_NAME, { keyPath: "id", autoIncrement: true });
+          }
+        };
+        req.onsuccess = (e) => {
+          db = e.target.result;
+          loadSongsFromDB().then(resolve);
+        };
+        req.onerror = () => resolve();
+      });
+    }
+
+    function loadSongsFromDB() {
+      return new Promise((resolve) => {
+        if (!db) return resolve();
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.getAll();
+        req.onsuccess = () => {
+          savedSongs = req.result || [];
+          updateSongCountUI();
+          resolve();
+        };
+      });
+    }
+
+    function updateSongCountUI() {
+      const total = savedSongs.length + DEFAULT_SONG_URLS.length;
+      document.getElementById("gate-song-count").textContent = total;
+      const listEl = document.getElementById("saved-songs-list");
+      if (total === 0) {
+        listEl.innerHTML = `<div style="text-align:center; padding:18px; color:var(--text-dim); font-size:12.5px;">Abhi koi custom song add nahi hai. Built-in Phonk Beat chalega jab tak aap apne 9 songs select nahi karte.</div>`;
+        return;
+      }
+      let html = "";
+      DEFAULT_SONG_URLS.forEach((s, i) => {
+        html += `<div class="song-item"><span>🎵 ${escapeHTML(s.name)}</span><span class="badge badge-emerald">URL</span></div>`;
+      });
+      savedSongs.forEach((s, i) => {
+        html += `<div class="song-item">
+          <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:70%;">🎵 ${escapeHTML(s.name)}</span>
+          <button class="btn-ghost-sm" style="padding:4px 9px;" onclick="playSpecificSong(${DEFAULT_SONG_URLS.length + i})">▶ Play</button>
+        </div>`;
+      });
+      listEl.innerHTML = html;
+    }
+
+    async function handleSongUpload(e) {
+      const files = Array.from(e.target.files);
+      if (!files.length || !db) return;
+      const tx = db.transaction(STORE_NAME, "readwrite");
+      const store = tx.objectStore(STORE_NAME);
+      for (const f of files) {
+        store.add({ name: f.name.replace(/\.[^/.]+$/, ""), blob: f });
+      }
+      tx.oncomplete = async () => {
+        await loadSongsFromDB();
+        showToast(`✅ ${files.length} Song(s) permanently saved!`);
+      };
+    }
+
+    function clearSavedSongs() {
+      if (!db || !confirm("Saare saved songs hatayein?")) return;
+      const tx = db.transaction(STORE_NAME, "readwrite");
+      tx.objectStore(STORE_NAME).clear();
+      tx.oncomplete = () => {
+        savedSongs = [];
+        updateSongCountUI();
+        showToast("🗑 Saved songs cleared.");
+      };
+    }
+
+    /* Built-in Web Audio Phonk/Focus Beat Generator (Fallback if no MP3s added yet) */
+    let audioCtx = null;
+    let synthInterval = null;
+    let synthStep = 0;
+
+    function startSynthBeat() {
+      stopMP3();
+      activeAudioMode = "synth";
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      if (synthInterval) clearInterval(synthInterval);
+
+      document.getElementById("current-track-name").textContent = "Phonk Focus Beat";
+      isPlaying = true;
+      document.getElementById("btn-play-pause").textContent = "⏸";
+
+      const notes = [55, 55, 65.41, 55, 49, 55, 73.42, 65.41]; // Dark Phonk Bassline
+      synthInterval = setInterval(() => {
+        if (!isPlaying || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        // Kick / 808 Bass on beats
+        if (synthStep % 2 === 0) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          const freq = notes[(synthStep / 2) % notes.length];
+          osc.frequency.setValueAtTime(freq * 2, now);
+          osc.frequency.exponentialRampToValueAtTime(freq, now + 0.08);
+          gain.gain.setValueAtTime(0.28, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.34);
+        }
+        // Crisp Hi-Hat
+        const hatOsc = audioCtx.createOscillator();
+        const hatGain = audioCtx.createGain();
+        hatOsc.type = "square";
+        hatOsc.frequency.setValueAtTime(synthStep % 4 === 2 ? 950 : 620, now);
+        hatGain.gain.setValueAtTime(0.03, now);
+        hatGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+        hatOsc.connect(hatGain);
+        hatGain.connect(audioCtx.destination);
+        hatOsc.start(now);
+        hatOsc.stop(now + 0.06);
+
+        synthStep++;
+      }, 210);
+    }
+
+    function stopSynth() {
+      if (synthInterval) {
+        clearInterval(synthInterval);
+        synthInterval = null;
+      }
+    }
+
+    function stopMP3() {
+      const audio = document.getElementById("bg-audio");
+      audio.pause();
+    }
+
+    function getAllPlayableTracks() {
+      const list = [...DEFAULT_SONG_URLS];
+      savedSongs.forEach(s => {
+        list.push({ name: s.name, blob: s.blob });
+      });
+      return list;
+    }
+
+    function pickDifferentRandomIdx(length, lastIdx) {
+      if (length <= 1) return 0;
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * length);
+      } while (idx === lastIdx);
+      return idx;
+    }
+
+    function playRandomSong() {
+      const tracks = getAllPlayableTracks();
+      if (tracks.length === 0) {
+        startSynthBeat();
+        return;
+      }
+      const idx = pickDifferentRandomIdx(tracks.length, state.lastSongIdx);
+      state.lastSongIdx = idx;
+      saveState();
+      playSpecificSong(idx);
+    }
+
+    function playSpecificSong(idx) {
+      const tracks = getAllPlayableTracks();
+      if (!tracks[idx]) return;
+      stopSynth();
+      activeAudioMode = "mp3";
+      currentTrackIdx = idx;
+      const track = tracks[idx];
+      const audio = document.getElementById("bg-audio");
+      if (track.blob) {
+        audio.src = URL.createObjectURL(track.blob);
+      } else {
+        audio.src = track.url;
+      }
+      audio.loop = false;
+      audio.onended = () => playRandomSong();
+      audio.play().then(() => {
+        isPlaying = true;
+        document.getElementById("btn-play-pause").textContent = "⏸";
+        document.getElementById("current-track-name").textContent = track.name;
+      }).catch(() => {
+        startSynthBeat();
+      });
+    }
+
+    document.getElementById("btn-play-pause").addEventListener("click", () => {
+      if (activeAudioMode === "mp3") {
+        const audio = document.getElementById("bg-audio");
+        if (audio.paused) {
+          audio.play();
+          isPlaying = true;
+          document.getElementById("btn-play-pause").textContent = "⏸";
+        } else {
+          audio.pause();
+          isPlaying = false;
+          document.getElementById("btn-play-pause").textContent = "▶";
+        }
+      } else {
+        if (isPlaying) {
+          isPlaying = false;
+          stopSynth();
+          document.getElementById("btn-play-pause").textContent = "▶";
+        } else {
+          startSynthBeat();
+        }
+      }
+    });
+
+    document.getElementById("btn-next-song").addEventListener("click", () => {
+      playRandomSong();
+      showToast("🎵 Switched to next random track");
+    });
+
+    /* =====================================================================
+       4. ENTRY GATE & CINEMATIC PHOTO REVEAL (NO AUTO-CLOSE, CUT BUTTON ONLY)
+       ===================================================================== */
+    let selectedPhotoUrl = "";
+
+    function selectRandomPhoto() {
+      const idx = pickDifferentRandomIdx(IMAGES.length, state.lastImageIdx);
+      state.lastImageIdx = idx;
+      saveState();
+      selectedPhotoUrl = IMAGES[idx];
+      return selectedPhotoUrl;
+    }
+
+    function preloadSessionPhoto() {
+      const photo = selectRandomPhoto();
+      const introImg = document.getElementById("intro-photo");
+      const dashImg = document.getElementById("dashboard-photo");
+
+      let fallbackAttempts = 0;
+      const handleImgError = () => {
+        fallbackAttempts++;
+        if (fallbackAttempts < IMAGES.length) {
+          const nextPhoto = selectRandomPhoto();
+          introImg.src = nextPhoto;
+          dashImg.src = nextPhoto;
+        }
+      };
+
+      introImg.onerror = handleImgError;
+      dashImg.onerror = handleImgError;
+
+      introImg.src = photo;
+      dashImg.src = photo;
+    }
+
+    function launchExperience(withAudio) {
+      const gate = document.getElementById("entry-gate");
+      const intro = document.getElementById("cinematic-intro");
+      const app = document.getElementById("app-container");
+
+      if (!selectedPhotoUrl) {
+        preloadSessionPhoto();
+      }
+
+      document.getElementById("intro-day-pill").textContent = `DAY ${state.currentStreak} OF 365`;
+      document.getElementById("intro-quote").textContent = `"${QUOTES[Math.floor(Math.random() * QUOTES.length)]}"`;
+
+      intro.style.opacity = "1";
+      gate.classList.add("hidden");
+      intro.classList.add("active");
+
+      if (withAudio) {
+        playRandomSong();
+      } else {
+        document.getElementById("intro-visualizer").style.opacity = "0.2";
+      }
+
+      // Photo stays on screen until user clicks either Cut (X) button
+      const closeIntroToDashboard = () => {
+        intro.style.transition = "opacity 0.55s ease";
+        intro.style.opacity = "0";
+        setTimeout(() => {
+          intro.classList.remove("active");
+          app.classList.add("visible");
+        }, 550);
+      };
+
+      document.getElementById("btn-cut-top").onclick = closeIntroToDashboard;
+      document.getElementById("btn-skip-intro").onclick = closeIntroToDashboard;
+    }
+
+    document.getElementById("btn-allow-enter").addEventListener("click", () => launchExperience(true));
+    document.getElementById("btn-enter-muted").addEventListener("click", () => launchExperience(false));
+
+    function cycleDashboardPhoto() {
+      const photo = selectRandomPhoto();
+      document.getElementById("dashboard-photo").src = photo;
+    }
+
+    /* =====================================================================
+       5. DAY-BY-DAY BODY & MIND TRANSFORMATION DATA (DAYS 1 TO 365)
+       ===================================================================== */
+    const SPECIFIC_DAYS = {
+      1: {
+        title: "Day 1: The Awakening (Nayi Shuruwat)",
+        summary: "Aaj aapne sabse mushkil step le liya hai — faisla karna. Pehle 24 ghante mein aapka dimaag purani aadat maangega, lekin aapka testosterone aur energy conserve hona start ho chuka hai.",
+        bullets: [
+          "🧠 Brain: Dopamine ki cheap demand shuru hogi, lekin har 'No' bolne par willpower stronger hoti hai.",
+          "⚡ Body: Loss of vital zinc aur energy ruk gayi hai — neend gehri aani shuru hogi.",
+          "🎯 Mind: Self-respect ki pehli chingari aaj jali hai. Aaj bas phone se door rahein."
+        ],
+        m: [5, 10, 8, 15]
+      },
+      2: {
+        title: "Day 2: Brain Fog Halka Hona Shuru",
+        summary: "Dusre din aapko thoda ajeeb ya restless feel ho sakta hai kyunki brain apna daily dopamine dose miss kar raha hai. Yeh bilkul normal withdrawal hai.",
+        bullets: [
+          "🧠 Brain: Neural pathways recalibrate hona shuru kar rahe hain.",
+          "⚡ Body: Morning stiffness aur energy mein halka sa sudden boost feel ho sakta hai.",
+          "💡 Tip: Aaj thodi walk ya pushups karein taaki extra energy sahi jagah lage."
+        ],
+        m: [8, 14, 12, 18]
+      },
+      3: {
+        title: "Day 3: Urge Ka Pehla Test",
+        summary: "Teesra din aksar pehla test hota hai. Aapke andar restlessness badh sakti hai kyunki aapki body natural vitality store kar rahi hai.",
+        bullets: [
+          "🧠 Brain: Impulse control wala hissa (Prefrontal Cortex) activate ho raha hai.",
+          "⚡ Body: Thakan kam mehsoos hogi aur aankhon ke niche ki dullness ghatne lagegi.",
+          "🔥 Action: Aaj ka din paar kar liya toh confidence double ho jayega."
+        ],
+        m: [12, 18, 16, 22]
+      },
+      4: {
+        title: "Day 4: Mental Sharpness Entry",
+        summary: "4 din pure! Brain ka fog dheere-dheere chhat raha hai. Chhoti-chhoti cheezon mein focus better hone lagta hai.",
+        bullets: [
+          "🧠 Brain: Constant guilt khatam hone se dimaag halka aur shaant feel hota hai.",
+          "⚡ Body: Workout ya kaam karte waqt stamina pehle se behtar lagega.",
+          "🗣️ Social: Logon se eye-contact karne mein jhijhak kam hone lagti hai."
+        ],
+        m: [16, 22, 20, 26]
+      },
+      5: {
+        title: "Day 5: Energy Build-Up",
+        summary: "Paanchve din tak aapki body notice karti hai ki energy waste nahi ho rahi. Mood zyada stable rehna shuru hota hai.",
+        bullets: [
+          "🧠 Brain: Real-life achievements (padhai, kaam, gym) mein maza aana shuru hota hai.",
+          "⚡ Body: Subah uthne par aalas (lethargy) kam hone lagta hai.",
+          "🛡️ Shield: Triggers pehchanna aasan ho raha hai."
+        ],
+        m: [20, 28, 25, 30]
+      },
+      6: {
+        title: "Day 6: Pre-Peak Power",
+        summary: "Aap pehle bade scientific milestone ke bilkul kareeb hain. Sharir mein garmi aur tez energy mehsoos ho sakti hai.",
+        bullets: [
+          "🧠 Brain: Clarity badh rahi hai, decisions lene ki speed tez ho rahi hai.",
+          "⚡ Body: Muscle recovery aur physical drive upar jaa rahi hai.",
+          "💪 Advice: Is energy ko gym, running ya padhai mein channel karein."
+        ],
+        m: [24, 34, 29, 34]
+      },
+      7: {
+        title: "Day 7: THE TESTOSTERONE SURGE! 🔥",
+        summary: "Mubarak ho! 1 Hafta pura! Scientific studies ke mutabik 7ve din ke aas-paas serum Testosterone mein ek noticeable peak (~140% spike observed in research) dekha jata hai. Aaj aap andar se ek alag hi aag aur confidence mehsoos karenge!",
+        bullets: [
+          "🔥 Hormones: Testosterone boost ki wajah se awaaz mein bharipan aur energy mein explosion feel hota hai.",
+          "👀 Aura & Face: Aankhon mein natural chamak (spark) aur chehre par freshness dikhne lagti hai.",
+          "🧠 Mind: Guilt zero! Ab aap akele baithne par bhi khud par garv mehsoos karte hain.",
+          "⚠️ Warning: Aaj energy high hai toh urges bhi tez aa sakti hain — ise productive kaam mein lagayein!"
+        ],
+        m: [30, 45, 36, 42]
+      },
+      10: {
+        title: "Day 10: Double-Digit Warrior",
+        summary: "10 din bina mutthi ke! Ab ye sirf tukka nahi, aapki nayi lifestyle ban rahi hai. Testosterone ab steady aur strong baseline par set ho raha hai.",
+        bullets: [
+          "🧠 Brain: Overthinking aur faltu ke sexual thoughts pehle se kaafi kam ho jaate hain.",
+          "⚡ Body: Gym mein weights heavy nahi lagte, stamina upar rehta hai.",
+          "😌 Sleep: Deep sleep ki quality next level par pahunch rahi hai."
+        ],
+        m: [36, 50, 42, 48]
+      },
+      14: {
+        title: "Day 14: 2 Weeks — Dopamine Reboot!",
+        summary: "2 Hafte complete! Dimaag ke dopamine receptors ab hyper-stimulation (porn/fap) ko bhool kar normal zindagi se khushi lena seekh rahe hain.",
+        bullets: [
+          "🧠 Brain: Music, khana, doston se baat — sab pehle se zyada enjoyable lagne lagta hai.",
+          "⚡ Body: Skin clear hone lagti hai aur baalon/body ki vitality behtar hoti hai.",
+          "🦁 Confidence: Aapka posture seedha aur body language dominant hone lagti hai."
+        ],
+        m: [45, 58, 52, 56]
+      },
+      21: {
+        title: "Day 21: Habit Rewiring Complete",
+        summary: "21 din mein nayi aadat banti hai! Ab aapko har waqt khud ko rokne ke liye ladna nahi padta — control aapka natural habit ban raha hai.",
+        bullets: [
+          "🧠 Brain: Subconscious mind ne nayi clean identity accept kar li hai.",
+          "⚡ Body: Pure din steady energy rehti hai, dopahar ki susti gayab ho jaati hai.",
+          "🎯 Focus: Lambe samay tak padhai ya coding/kaam mein dhyan lagta hai."
+        ],
+        m: [56, 66, 62, 65]
+      },
+      30: {
+        title: "Day 30: 1 MONTH SPARTAN! ⚔️",
+        summary: "Ek poora mahina! 90% log yahan tak nahi pahunch paate. Aapki brain chemistry, emotional control aur physical aura poori tarah upgrade ho chuki hai.",
+        bullets: [
+          "🧠 Brain: Porn-induced brain fog lagbhag khatam! Memory aur logic sharp ho jaate hain.",
+          "👀 Face & Presence: Log khud notice karne lagte hain ki aapmein kuch badla hai — chehre par alag glow rehta hai.",
+          "🦁 Fearlessness: Social anxiety kaafi had tak khatam, baat karne mein aatm-vishwas."
+        ],
+        m: [68, 74, 72, 75]
+      },
+      60: {
+        title: "Day 60: 2 Months — Unbreakable Mind",
+        summary: "60 din ki tapasiya! Dopamine receptors deeply heal ho chuke hain. Ab chhoti urges aapko hila bhi nahi sakti.",
+        bullets: [
+          "🧠 Brain: Emotional stability peak par — gussa aur chidchidapan control mein rehta hai.",
+          "💪 Body: Workout aur nutrition ke saath lean muscle aur strength tezi se badhti hai.",
+          "👑 Respect: Khud ki nazron mein aapki izzat 10x badh chuki hoti hai."
+        ],
+        m: [80, 84, 82, 84]
+      },
+      90: {
+        title: "Day 90: THE 90-DAY REBOOT (REBORN) 🦅",
+        summary: "90 DIN COMPLETE! Neurologists aur NoFap community mein 90 din ko 'Full Brain Reboot' maana jata hai. Purane toxic neural circuits kamzor pad chuke hain!",
+        bullets: [
+          "🧠 Brain: DeltaFosB (addiction protein) brain se clean ho chuka hai. Complete mental clarity!",
+          "⚡ Energy: Har subah ek warrior ki tarah jaagte hain — high drive aur unstoppable focus.",
+          "❤️ Real Life: Healthy relationships aur real human connection ke liye brain fully heal ho gaya hai."
+        ],
+        m: [92, 90, 90, 92]
+      },
+      180: {
+        title: "Day 180: HALF-YEAR TITAN! 🔱",
+        summary: "6 MAHINE! Aap ab ek alag hi insaan ban chuke hain. Discipline ab aapka mood nahi, aapka charitra (character) ban chuka hai.",
+        bullets: [
+          "🧠 Brain: Laser-like concentration. Jo goal set karte hain use poora karne ki taqat.",
+          "⚡ Body: High baseline stamina, radiant skin, aur strong posture.",
+          "🌟 Aura: Aapki presence hi kamre mein alag mehsoos hoti hai."
+        ],
+        m: [96, 95, 95, 96]
+      },
+      365: {
+        title: "Day 365: 1 YEAR ASCENDED LEGEND! 👑",
+        summary: "365 DIN — POORA EK SAAL! Aapne wo kar dikhaya jo lakho log sirf sochte hain. Aapne apni impulses ko hara kar apni zindagi par poora kabza kar liya hai!",
+        bullets: [
+          "👑 Mastery: Self-control ab aapke DNA mein bas chuka hai.",
+          "🧠 Peak Mind: Zero addiction, zero brain fog, 100% self-respect.",
+          "🚀 Future: Ab duniya ka koi bhi bada goal (career, fitness, wealth) aapke liye mushkil nahi!"
+        ],
+        m: [100, 100, 100, 100]
+      }
+    };
+
+    function getDayData(day) {
+      if (SPECIFIC_DAYS[day]) return SPECIFIC_DAYS[day];
+
+      let phaseTitle = "";
+      let summary = "";
+      let bullets = [];
+
+      if (day < 14) {
+        phaseTitle = `Day ${day}: Early Adaptation & Willpower`;
+        summary = `Aaj aapka ${day}va din hai. Body purani aadat se bahar nikal rahi hai aur energy preserve ho rahi hai. Har guzarta ghanta aapko Day 14 ke dopamine reset ke kareeb le jaa raha hai.`;
+        bullets = [
+          `🧠 Brain: Aaj ke din aapka impulse-control muscle ${day * 3}% zyada active hai.`,
+          `⚡ Body: Nutrient retention (zinc & vital energy) se recovery behtar ho rahi hai.`,
+          `🛡️ Focus: Boredom ya stress mein phone mat uthana — yahi aaj ki sabse badi jeet hai.`
+        ];
+      } else if (day < 30) {
+        phaseTitle = `Day ${day}: Dopamine Stabilization Phase`;
+        summary = `Day ${day} par aapka dimaag hyper-stimulation ko bhool raha hai. Chhoti khushiyan wapas laut rahi hain aur mood pehle se kahin zyada shaant aur stable hai.`;
+        bullets = [
+          `🧠 Brain: Brain fog tezi se kam ho raha hai, kaam mein mann lagna shuru.`,
+          `⚡ Body: Neend gehri aur subah ki energy solid rehti hai.`,
+          `🦁 Confidence: Eye contact aur communication mein natural bharosa dikhne laga hai.`
+        ];
+      } else if (day < 90) {
+        phaseTitle = `Day ${day}: Deep Neural Rewiring (${Math.round((day/90)*100)}% to 90-Day Reboot)`;
+        summary = `Aap 30 din paar kar chuke hain aur ab ${day}ve din par hain! Purane addiction pathways kamzor ho rahe hain aur aapka focus aur discipline ek level upar jaa raha hai.`;
+        bullets = [
+          `🧠 Brain: Deep focus states (flow state) achieve karna ab pehle se aasan hai.`,
+          `💪 Body: Physical training aur stamina mein consistent growth dikh rahi hai.`,
+          `🔥 Drive: Ab aap apni energy ko career, skills aur body banane mein use kar rahe hain.`
+        ];
+      } else if (day < 180) {
+        phaseTitle = `Day ${day}: Post-Reboot Mastery`;
+        summary = `90-day reboot ke baad aap Day ${day} par hain! Ab ye koi 'streak' nahi rahi — ye aapka naya lifestyle hai. Aapka mental aur physical standard aam logon se bahut upar hai.`;
+        bullets = [
+          `🧠 Mind: Emotional maturity aur high stress handle karne ki shamta.`,
+          `⚡ Vitality: Poore din high energy, zero post-fap guilt or laziness.`,
+          `👑 Identity: Aap ab ek disciplined leader ki tarah sochte aur act karte hain.`
+        ];
+      } else {
+        phaseTitle = `Day ${day}: Titan League (Road to 365)`;
+        summary = `Aadha saal paar! Day ${day} par aap apni zindagi ke sabse powerful phase mein hain. Sirf ${365 - day} din aur baaki hain Legend Rank (365 Days) haasil karne mein!`;
+        bullets = [
+          `🧠 Brain: 100% clean dopamine baseline — zero cravings, pure mental peace.`,
+          `💪 Body: Peak natural vitality, clear skin aur strong presence.`,
+          `🏆 Legacy: Aap khud apne liye ek misaal ban chuke hain.`
+        ];
+      }
+
+      const dScore = Math.min(99, Math.round(5 + Math.pow(day / 365, 0.55) * 95));
+      const eScore = Math.min(99, Math.round(10 + Math.pow(day / 365, 0.5) * 90));
+      const fScore = Math.min(99, Math.round(8 + Math.pow(day / 365, 0.58) * 92));
+      const cScore = Math.min(99, Math.round(12 + Math.pow(day / 365, 0.52) * 88));
+
+      return { title: phaseTitle, summary, bullets, m: [dScore, eScore, fScore, cScore] };
+    }
+
+    function inspectDay(day) {
+      day = Math.max(1, Math.min(365, Number(day)));
+      document.getElementById("day-slider").value = day;
+      document.getElementById("explorer-day-badge").textContent = `VIEWING: DAY ${day}` + (day === state.currentStreak ? " (AAJ)" : "");
+
+      const data = getDayData(day);
+      document.getElementById("bio-title").textContent = data.title;
+      document.getElementById("bio-summary").textContent = data.summary;
+      document.getElementById("bio-bullets").innerHTML = data.bullets.map(b => `<li>${b}</li>`).join("");
+
+      const [d, e, f, c] = data.m;
+      document.getElementById("m-dopamine-val").textContent = d + "%";
+      document.getElementById("m-dopamine-bar").style.width = d + "%";
+      document.getElementById("m-energy-val").textContent = e + "%";
+      document.getElementById("m-energy-bar").style.width = e + "%";
+      document.getElementById("m-focus-val").textContent = f + "%";
+      document.getElementById("m-focus-bar").style.width = f + "%";
+      document.getElementById("m-confidence-val").textContent = c + "%";
+      document.getElementById("m-confidence-bar").style.width = c + "%";
+    }
+
+    document.getElementById("day-slider").addEventListener("input", (e) => inspectDay(e.target.value));
+
+    /* =====================================================================
+       6. RANKS, TRACKER & CHECK-IN LOGIC
+       ===================================================================== */
+    const RANKS = [
+      { min: 0, name: "INITIATE", icon: "🌱", label: "Day 0–6: Starting the Fire" },
+      { min: 7, name: "IRON WILL", icon: "🔥", label: "Day 7–29: Survived Week 1 Surge" },
+      { min: 30, name: "SPARTAN", icon: "⚔️", label: "Day 30–89: 1 Month Clean" },
+      { min: 90, name: "REBORN", icon: "🦅", label: "Day 90–179: Full Brain Reboot" },
+      { min: 180, name: "TITAN", icon: "🔱", label: "Day 180–364: Half-Year Warrior" },
+      { min: 365, name: "ASCENDED LEGEND", icon: "👑", label: "Day 365: 1-Year Master" }
+    ];
+
+    function getCurrentRank(days) {
+      let r = RANKS[0];
+      for (const rank of RANKS) {
+        if (days >= rank.min) r = rank;
+      }
+      return r;
+    }
+
+    function renderRanks() {
+      const current = getCurrentRank(state.currentStreak);
+      const container = document.getElementById("ranks-list");
+      container.innerHTML = RANKS.map(r => {
+        const isUnlocked = state.currentStreak >= r.min;
+        const isCurrent = current.name === r.name;
+        return `
+          <div class="rank-row ${isCurrent ? 'current' : isUnlocked ? 'unlocked' : ''}">
+            <div>
+              <strong>${r.icon} ${r.name}</strong>
+              <div style="font-size:11px; color:var(--text-muted);">${r.label}</div>
+            </div>
+            <span class="badge ${isCurrent ? 'badge-gold' : isUnlocked ? 'badge-emerald' : ''}" style="${!isUnlocked ? 'background:rgba(255,255,255,0.05); color:var(--text-dim);' : ''}">
+              ${isCurrent ? 'ACTIVE' : isUnlocked ? 'UNLOCKED ✓' : `DAY ${r.min}`}
+            </span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function render365Grid() {
+      const grid = document.getElementById("year-grid");
+      const milestones = new Set([7, 14, 21, 30, 60, 90, 120, 180, 270, 365]);
+      const completedSet = new Set(state.completedDays);
+      const nextTarget = Math.min(365, state.currentStreak + 1);
+      const todayDone = state.lastTickDate === getTodayStr();
+
+      let html = "";
+      for (let d = 1; d <= 365; d++) {
+        const isDone = completedSet.has(d);
+        const isMilestone = milestones.has(d);
+        const isTarget = !todayDone && d === nextTarget;
+        html += `<div class="day-cell ${isDone ? 'completed' : ''} ${isMilestone ? 'milestone-day' : ''} ${isTarget ? 'today-target' : ''}"
+          title="Day ${d} (Click to inspect body changes)"
+          onclick="handleCellClick(${d})">${d}</div>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    function handleCellClick(day) {
+      inspectDay(day);
+      if (day === state.currentStreak + 1 && state.lastTickDate !== getTodayStr()) {
+        markTodayClean();
+      }
+    }
+
+    function markTodayClean() {
+      const today = getTodayStr();
+      if (state.lastTickDate === today) {
+        showToast("✅ Aaj ka din pehle hi tick ho chuka hai! Kal wapas aana.");
+        return;
+      }
+
+      if (!state.streakStartTime) {
+        state.streakStartTime = Date.now();
+      }
+      state.currentStreak = Math.min(365, state.currentStreak + 1);
+      state.totalCleanDays += 1;
+      if (state.currentStreak > state.bestStreak) {
+        state.bestStreak = state.currentStreak;
+      }
+      if (!state.completedDays.includes(state.currentStreak)) {
+        state.completedDays.push(state.currentStreak);
+      }
+      state.lastTickDate = today;
+      saveState();
+
+      updateDashboardUI();
+      inspectDay(state.currentStreak);
+      showToast(`🔥 BOOM! Day ${state.currentStreak} Locked In! Proud of you!`);
+    }
+
+    function handleRelapse() {
+      if (!confirm("Sach mein relapse hua? Koi baat nahi bhai — gir ke uthna hi asli mardangi hai. Current streak 0 se restart hogi, par aapka Best Streak aur Total Days safe rahenge. Confirm?")) {
+        return;
+      }
+      state.currentStreak = 0;
+      state.completedDays = [];
+      state.relapseCount += 1;
+      state.lastTickDate = null;
+      state.streakStartTime = null;
+      saveState();
+      updateDashboardUI();
+      inspectDay(1);
+      showToast("🔄 Streak Reset. Har mat maano — aaj se phir shuru karo!");
+    }
+
+    function updateDashboardUI() {
+      const todayDone = state.lastTickDate === getTodayStr();
+      const rank = getCurrentRank(state.currentStreak);
+
+      document.getElementById("nav-rank-label").textContent = `RANK: ${rank.name}`;
+      document.getElementById("rank-badge-pill").textContent = `${rank.icon} ${rank.name}`;
+      document.getElementById("streak-days-num").textContent = state.currentStreak;
+
+      const pct = ((state.currentStreak / 365) * 100).toFixed(1);
+      document.getElementById("year-percent-label").textContent = `${state.currentStreak} / 365 Days (${pct}%)`;
+      document.getElementById("year-progress-fill").style.width = `${Math.min(100, pct)}%`;
+
+      document.getElementById("stat-current").textContent = state.currentStreak + "d";
+      document.getElementById("stat-best").textContent = state.bestStreak + "d";
+      document.getElementById("stat-total").textContent = state.totalCleanDays + "d";
+      document.getElementById("stat-left").textContent = Math.max(0, 365 - state.currentStreak) + "d";
+      document.getElementById("pill-today-num").textContent = Math.max(1, state.currentStreak);
+
+      const tickBtn = document.getElementById("btn-daily-tick");
+      const statusBadge = document.getElementById("today-status-badge");
+      if (todayDone) {
+        tickBtn.classList.add("checked");
+        tickBtn.innerHTML = `✅ AAJ KA DIN COMPLETE (DAY ${state.currentStreak} SAFE)`;
+        statusBadge.textContent = "✅ TODAY LOCKED IN";
+        statusBadge.className = "badge badge-emerald";
+      } else {
+        tickBtn.classList.remove("checked");
+        tickBtn.innerHTML = `✓ AAJ KA DIN SAFE (TICK DAY ${state.currentStreak + 1})`;
+        statusBadge.textContent = "⏳ TODAY PENDING";
+        statusBadge.className = "badge badge-gold";
+      }
+
+      render365Grid();
+      renderRanks();
+    }
+
+    // Live Streak Clock
+    setInterval(() => {
+      const clockEl = document.getElementById("live-clock-sub");
+      if (!state.streakStartTime || state.currentStreak === 0) {
+        clockEl.textContent = "Aaj ka din tick karke clock start karein";
+        return;
+      }
+      const diff = Math.max(0, Date.now() - state.streakStartTime);
+      const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+      clockEl.textContent = `${String(hrs).padStart(2,'0')}h : ${String(mins).padStart(2,'0')}m : ${String(secs).padStart(2,'0')}s Live Discipline Timer`;
+    }, 1000);
+
+    /* =====================================================================
+       7. TIPS, TICKER, JOURNAL, OATH & BACKUP
+       ===================================================================== */
+    const TIPS_DATA = {
+      urge: [
+        { title: "❄️ Cold Water Shock", text: "Jaise hi ganda khayal aaye, seedha bathroom jaake thande paani se chehra dho lo ya thande paani se naha lo. Nervous system turant reset hota hai." },
+        { title: "💪 25 Pushups Rule", text: "Blood flow dimaag/neeche se hata kar chest aur arms mein bhejo. 25 pushups maarte hi urge 70% kam ho jaati hai." },
+        { title: "🚪 Leave The Room", text: "Akela kamra sabse bada dushman hai. Turant kamre se bahar niklo, mummy-papa ya doston ke paas baitho, ya bahar tehelne chalo." },
+        { title: "⏱️ 10-Minute Surf Rule", text: "Urge ek samundar ki lehar ki tarah hai — sirf 10–15 minute peak par rehti hai. Timer lagao aur 10 min bas wait karo, wo khud chali jayegi." }
+      ],
+      night: [
+        { title: "📵 Phone Out Of Bed", text: "90% relapses raat ko sone se pehle bed par phone chalate hue hote hain. Phone ko kamre ke dusre kone mein charge par lagao." },
+        { title: "🌑 Greyscale Mode", text: "Raat 10 baje ke baad phone ko Black & White (Greyscale) mode par kar do — scrolling boring ho jayegi aur neend jaldi aayegi." },
+        { title: "📖 5 Pages Rule", text: "Sone se pehle phone ki jagah koi book padho ya kal ka to-do list likho." },
+        { title: "🚿 Night Wash & Deep Breath", text: "Sone se pehle pair aur muh dho kar bistar par jaao, 5 minute gehri saans lo." }
+      ],
+      lifestyle: [
+        { title: "🏋️ Heavy Gym / Running", text: "Bachi hui sexual energy ko agar workout mein nahi lagaya toh wo restlessness banegi. Roz kam se kam 45 min pasina bahao." },
+        { title: "🥗 Zinc & Clean Diet", text: "Junk food aur excessive sugar kam karo. Paani khoob piyo, dry fruits, eggs/paneer aur green veggies khao." },
+        { title: "🚫 Social Media Triggers", text: "Instagram/Reels par jo pages thirst-traps dikhate hain unhe turant 'Not Interested' ya unfollow karo. Aankhon ki hifazat sabse pehle." },
+        { title: "🎯 Build a Big Goal", text: "Khali dimaag shaitan ka ghar hota hai. Koi skill (coding, editing, business, exam) pakdo jisme aapka poora focus lage." }
+      ]
+    };
+
+    function renderTips(category, btnEl) {
+      if (btnEl) {
+        document.querySelectorAll(".tip-tab").forEach(b => b.classList.remove("active"));
+        btnEl.classList.add("active");
+      }
+      const list = TIPS_DATA[category] || TIPS_DATA.urge;
+      document.getElementById("tips-container").innerHTML = list.map(t => `
+        <div class="tip-card">
+          <h4>${t.title}</h4>
+          <p>${t.text}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderTicker() {
+      const items = [...TICKER_MESSAGES, ...TICKER_MESSAGES];
+      document.getElementById("ticker-track").innerHTML = items.map(msg => `
+        <div class="ticker-item"><span class="ticker-dot"></span><span>${msg}</span></div>
+      `).join("");
+    }
+
+    // Personal Oath Auto-save
+    const oathEl = document.getElementById("personal-oath");
+    oathEl.addEventListener("input", () => {
+      state.oath = oathEl.value;
+      saveState();
+      document.getElementById("oath-saved-msg").textContent = "Saved ✓";
+    });
+
+    // Journal
+    function renderJournal() {
+      const listEl = document.getElementById("journal-list");
+      if (!state.journal.length) {
+        listEl.innerHTML = `<div style="font-size:12px; color:var(--text-dim); padding:10px;">Abhi koi note nahi hai. Roz apni feeling yahan likhein.</div>`;
+        return;
+      }
+      listEl.innerHTML = state.journal.slice().reverse().map((item, revIdx) => {
+        const realIdx = state.journal.length - 1 - revIdx;
+        return `<div class="journal-entry">
+          <div>
+            <span style="color:var(--gold); font-family:'JetBrains Mono',monospace; font-size:11px;">[${item.date}]</span>
+            <span style="color:#e2e8f0; margin-left:6px;">${escapeHTML(item.text)}</span>
+          </div>
+          <button onclick="deleteJournal(${realIdx})" style="background:none;border:none;color:var(--text-dim);cursor:pointer;">✕</button>
+        </div>`;
+      }).join("");
+    }
+
+    function addJournalEntry() {
+      const input = document.getElementById("journal-input");
+      const val = input.value.trim();
+      if (!val) return;
+      state.journal.push({ date: getTodayStr() + ` (Day ${state.currentStreak})`, text: val });
+      saveState();
+      input.value = "";
+      renderJournal();
+      showToast("📓 Note saved!");
+    }
+
+    function deleteJournal(idx) {
+      state.journal.splice(idx, 1);
+      saveState();
+      renderJournal();
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[m]));
+    }
+
+    // Backup & Restore
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `sankalp365-backup-${getTodayStr()}.json`;
+      a.click();
+      showToast("⬇ Backup file downloaded!");
+    }
+
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          state = { ...state, ...parsed };
+          saveState();
+          updateDashboardUI();
+          oathEl.value = state.oath || "";
+          renderJournal();
+          inspectDay(Math.max(1, state.currentStreak));
+          showToast("✅ Progress successfully restored!");
+        } catch {
+          showToast("❌ Invalid backup file!");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* =====================================================================
+       8. MODALS (SOS BREATHING & MUSIC VAULT) & TOAST
+       ===================================================================== */
+    const SOS_CHALLENGES = [
+      "Abhi ke abhi 20 Pushups maaro aur phone kamre se bahar rakh ke thande paani se muh dho kar aao!",
+      "1 glass thanda paani piyo, ghar se bahar chhat/gali mein 5 minute tez chalo!",
+      "Apni maa ya baap ke paas jaake 5 minute baat karo — akelapan turant toot jayega!",
+      "30 Squats maaro aur phir seedha padhai ya apne career goal par 15 min kaam karo!",
+      "Apna 'Mera Sankalp' padho aur yaad karo ki pichli baar relapse ke baad kitna bura laga tha!"
+    ];
+
+    let breathInterval = null;
+    function openSOSModal() {
+      document.getElementById("sos-modal").classList.add("open");
+      startBreathingCycle();
+      nextSOSChallenge();
+    }
+
+    function startBreathingCycle() {
+      const circle = document.getElementById("breath-circle");
+      const inst = document.getElementById("breath-instruction");
+      let phase = 0;
+      const runPhase = () => {
+        if (phase === 0) {
+          circle.textContent = "INHALE";
+          circle.style.transform = "scale(1.28)";
+          inst.textContent = "4 second naak se gehri saans andar lo...";
+        } else if (phase === 1) {
+          circle.textContent = "HOLD";
+          circle.style.transform = "scale(1.28)";
+          inst.textContent = "4 second saans rok kar dimaag shaant karo...";
+        } else {
+          circle.textContent = "EXHALE";
+          circle.style.transform = "scale(0.92)";
+          inst.textContent = "4 second muh se dheere-dheere saans chhodo...";
+        }
+        phase = (phase + 1) % 3;
+      };
+      runPhase();
+      if (breathInterval) clearInterval(breathInterval);
+      breathInterval = setInterval(runPhase, 4000);
+    }
+
+    function nextSOSChallenge() {
+      const txt = SOS_CHALLENGES[Math.floor(Math.random() * SOS_CHALLENGES.length)];
+      document.getElementById("sos-challenge-text").textContent = txt;
+    }
+
+    function openMusicModal() {
+      updateSongCountUI();
+      document.getElementById("music-modal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+      if (id === "sos-modal" && breathInterval) {
+        clearInterval(breathInterval);
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    /* =====================================================================
+       9. INITIALIZATION
+       ===================================================================== */
+    window.addEventListener("DOMContentLoaded", async () => {
+      loadState();
+      preloadSessionPhoto(); // Preload today's random photo immediately!
+      await initAudioDB();
+      renderTicker();
+      renderTips("urge");
+      oathEl.value = state.oath || "";
+      renderJournal();
+      updateDashboardUI();
+      inspectDay(Math.max(1, state.currentStreak || 1));
+    });
+  </script>
+</body>
+</html>
